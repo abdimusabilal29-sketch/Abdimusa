@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdi Nursing Education — BSc Nursing & Exit Exam Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Patrick Hand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            hand: ['Patrick Hand', 'cursive'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Lined study notebook aesthetic inspired by Medical D'se notes */
+    .lined-paper {
+      background-color: #fbfdff;
+      background-image:
+        linear-gradient(90deg, transparent 36px, #fb718566 36px, #fb718566 38px, transparent 38px),
+        linear-gradient(#cbd5e199 1px, transparent 1px);
+      background-size: 100% 100%, 100% 28px;
+      line-height: 26px;
+    }
+    .dark .lined-paper {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(90deg, transparent 36px, #fb718544 36px, #fb718544 38px, transparent 38px),
+        linear-gradient(#1e293b 1px, transparent 1px);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      #printable-sheet {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Toast Notification Banner (No alert/confirm used anywhere) -->
+  <div id="toast-banner" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-96 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+    <div class="bg-slate-900 dark:bg-teal-700 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-semibold border border-white/10">
+      <span id="toast-icon" class="text-lg">✅</span>
+      <span id="toast-text" class="flex-1">Ready</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Brand Header -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-600 via-teal-700 to-slate-900 text-white flex items-center justify-center shadow-md shrink-0">
+          <!-- Medical Cross / Pulse SVG -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white leading-none">
+              Abdi Nursing Education
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-extrabold uppercase tracking-wider bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 border border-teal-300/60 dark:border-teal-700/60">
+              ABDI MUSA BILAL
+            </span>
+          </div>
+          <p id="header-subtitle" class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">
+            BSc Nursing Clinical Matrix & Exit Exam Preparation Hub
+          </p>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative w-full lg:w-80 order-3 lg:order-2">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search condition, symptom, Rx, ADR..."
+          class="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition"
+        />
+        <button id="clear-search-btn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700 dark:hover:text-white px-1">✕</button>
+      </div>
+
+      <!-- Action Buttons: Download App, Language, Theme -->
+      <div class="flex items-center gap-2 order-2 lg:order-3">
+        <button
+          id="download-app-btn"
+          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white shadow-sm transition flex items-center gap-1.5"
+        >
+          <span>⬇️</span>
+          <span id="download-btn-label">Download App (.html)</span>
+        </button>
+
+        <button
+          id="lang-toggle-btn"
+          class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1"
+          title="Toggle English / Afaan Oromoo UI labels"
+        >
+          <span>🌐</span>
+          <span id="lang-btn-label">EN / Oromoo</span>
+        </button>
+
+        <button
+          id="theme-toggle-btn"
+          aria-label="Toggle Light/Dark Theme"
+          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+        >
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Tab Bar -->
+    <nav class="max-w-7xl mx-auto px-4 flex gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-0.5">
+      <button data-tab="notes" class="desk-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
+        <span>📘</span>
+        <span data-i18n="tab_notes">9-Point Study Matrix</span>
+      </button>
+      <button data-tab="notebook" class="desk-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
+        <span>📒</span>
+        <span data-i18n="tab_notebook">Notebook Sheet (Symptoms / Rx / Alt)</span>
+      </button>
+      <button data-tab="custom" class="desk-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
+        <span>✍️</span>
+        <span data-i18n="tab_custom">Custom Notes</span>
+      </button>
+      <button data-tab="quiz" class="desk-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
+        <span>📝</span>
+        <span data-i18n="tab_quiz">Exit Exam Quiz</span>
+      </button>
+      <button data-tab="abc" class="desk-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
+        <span>🚨</span>
+        <span data-i18n="tab_abc">ABC & Emergency Guide</span>
+      </button>
+      <button data-tab="install" class="desk-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5">
+        <span>📲</span>
+        <span data-i18n="tab_install">Install / APK Guide</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 pb-24 md:pb-10 space-y-6">
+
+    <!-- ==================== 1. 9-POINT CLINICAL STUDY MATRIX ==================== -->
+    <section id="panel-notes" class="tab-panel space-y-5">
+      <!-- Filter Bar -->
+      <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div id="domain-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+          <!-- Populated via JS -->
+        </div>
+        <button id="bookmark-filter-btn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 transition flex items-center gap-1.5 shrink-0 self-start md:self-auto">
+          <span>⭐</span>
+          <span data-i18n="saved_filter">Bookmarked</span>
+          <span id="bookmark-badge" class="px-1.5 py-0.5 rounded-md bg-amber-200/80 dark:bg-amber-900 text-amber-950 dark:text-amber-200 text-[11px]">0</span>
+        </button>
+      </div>
+
+      <!-- Metric Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n="metric_total">Clinical Conditions</div>
+          <div id="metric-total" class="text-2xl font-black text-teal-600 dark:text-teal-400 mt-1">0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n="metric_domains">Core Domains</div>
+          <div class="text-2xl font-black text-slate-900 dark:text-white mt-1">7</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n="metric_custom">Saved Custom Notes</div>
+          <div id="metric-custom" class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n="metric_quiz">Best Exit Quiz</div>
+          <div id="metric-quiz" class="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1">0%</div>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="conditions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated via JS -->
+      </div>
+
+      <div id="no-conditions-state" class="hidden text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div class="text-4xl mb-2">🔎</div>
+        <p class="font-bold text-slate-800 dark:text-white">No clinical notes match your current filter.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Try resetting the search keyword or selecting "All".</p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. NOTEBOOK SHEET VIEW (SYMPTOMS / RX / ALTERNATIVE) ==================== -->
+    <section id="panel-notebook" class="tab-panel hidden space-y-4">
+      <div class="no-print bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900 dark:text-white" data-i18n="nb_heading">Lined Study Notebook Sheet (Medical D'se Layout)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="nb_sub">Structured with Symptoms, Rx (Regimen), and Alternative columns for rapid revision & printing.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="notebook-domain-select" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none">
+            <!-- Populated via JS -->
+          </select>
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition flex items-center gap-1.5">
+            <span>🖨️</span>
+            <span data-i18n="print_sheet">Print / Save PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lined Study Sheet -->
+      <div id="printable-sheet" class="lined-paper rounded-2xl border-2 border-slate-300 dark:border-slate-700 shadow-lg p-5 sm:p-8 pl-12 sm:pl-14">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b-2 border-blue-900/35 dark:border-teal-400/35 pb-3 mb-5">
+          <div>
+            <h3 id="sheet-title" class="font-hand text-2xl sm:text-3xl font-bold text-blue-950 dark:text-teal-300 underline decoration-blue-800/40">
+              Medical-Surgical Nursing
+            </h3>
+            <p class="font-hand text-base sm:text-lg text-blue-900/80 dark:text-slate-300">
+              Abdi Nursing Education — Symptoms, Priority Nursing Care, Rx & Alternative Guide
+            </p>
+          </div>
+          <div class="text-right">
+            <span class="inline-block px-3.5 py-1 rounded-full border-2 border-rose-500 text-rose-600 dark:text-rose-400 font-extrabold text-xs bg-white/85 dark:bg-slate-900/85">
+              ABDI MUSA BILAL
+            </span>
+          </div>
+        </div>
+
+        <div id="notebook-rows" class="space-y-6">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CUSTOM NOTES CREATOR & MANAGER ==================== -->
+    <section id="panel-custom" class="tab-panel hidden max-w-4xl mx-auto space-y-5">
+      <div class="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3.5 mb-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white" data-i18n="custom_title">Add & Manage Custom Nursing Notes</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="custom_sub">Create your own 9-point condition cards. Automatically stored in your browser's localStorage.</p>
+          </div>
+          <span class="text-2xl">✍️</span>
+        </div>
+
+        <form id="custom-note-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Condition / Topic Name *</label>
+              <input id="c-title" type="text" required placeholder="e.g., Acute Pyelonephritis" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-teal-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">Nursing Domain *</label>
+              <select id="c-domain" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-teal-500 outline-none">
+                <option value="Medical-Surgical">Medical-Surgical Nursing</option>
+                <option value="Pediatric">Pediatric Nursing</option>
+                <option value="Maternity">Maternity & Reproductive Health</option>
+                <option value="Mental Health">Mental Health Nursing</option>
+                <option value="Community Health">Community Health Nursing</option>
+                <option value="Pharmacology">Pharmacology</option>
+                <option value="Leadership">Nursing Leadership</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-teal-700 dark:text-teal-400 mb-1">1. Definition (Hiika)</label>
+              <textarea id="c-def" rows="2" required placeholder="Clinical definition..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-teal-500 outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-teal-700 dark:text-teal-400 mb-1">2. Causes (Sababoota)</label>
+              <textarea id="c-causes" rows="2" required placeholder="Etiology & risk factors..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-teal-500 outline-none"></textarea>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-teal-700 dark:text-teal-400 mb-1">3. Symptoms (Mallattoolee)</label>
+              <textarea id="c-symptoms" rows="2" required placeholder="Signs & symptoms..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-teal-500 outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-indigo-700 dark:text-indigo-400 mb-1">4. Priority Nursing Diagnosis</label>
+              <textarea id="c-dx" rows="2" required placeholder="Priority nursing diagnosis..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-teal-500 outline-none"></textarea>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-rose-700 dark:text-rose-400 mb-1">5. Priority Nursing Action (Tarkaanfii Jalqabaa)</label>
+              <textarea id="c-action" rows="2" required placeholder="Immediate priority action..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-teal-500 outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-teal-700 dark:text-teal-400 mb-1">6. Priority Nursing Intervention</label>
+              <textarea id="c-intervention" rows="2" required placeholder="Ongoing nursing care & monitoring..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-teal-500 outline-none"></textarea>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-1">7. Treatment / Rx & Alternative</label>
+              <textarea id="c-rx" rows="2" required placeholder="First-line Rx & Alternative..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-teal-500 outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-amber-700 dark:text-amber-400 mb-1">8. Complications</label>
+              <textarea id="c-comp" rows="2" placeholder="Key complications..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-teal-500 outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-rose-700 dark:text-rose-400 mb-1">9. Adverse Drug Reactions (ADRs)</label>
+              <textarea id="c-adr" rows="2" required placeholder="Drug side effects to watch..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-teal-500 outline-none"></textarea>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-2">
+            <button type="reset" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition">
+              Reset
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white shadow transition">
+              💾 Save Custom Note
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Saved Custom Notes List -->
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Your Saved Custom Cards</h3>
+        <div id="custom-notes-list" class="space-y-2.5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE EXIT EXAM QUIZ ==================== -->
+    <section id="panel-quiz" class="tab-panel hidden max-w-3xl mx-auto space-y-4">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900 dark:text-white" data-i18n="quiz_heading">BSc Nursing Exit Exam Practice Quiz</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Priority nursing actions, clinical judgment & rationales</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="quiz-category-select" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none">
+            <option value="All">All Categories</option>
+            <option value="ABC & Priority">ABC & Priority</option>
+            <option value="Medical-Surgical">Medical-Surgical</option>
+            <option value="Pediatric">Pediatric</option>
+            <option value="Maternity">Maternity</option>
+            <option value="Pharmacology">Pharmacology</option>
+          </select>
+          <button id="quiz-restart-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 transition">
+            ↻ Restart
+          </button>
+        </div>
+      </div>
+
+      <!-- Score & Progress Bar -->
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex justify-between text-xs font-extrabold mb-2">
+          <span id="quiz-q-counter" class="text-slate-600 dark:text-slate-300">Question 1 of 10</span>
+          <span id="quiz-score-counter" class="text-teal-600 dark:text-teal-400">Score: 0 / 0</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+          <div id="quiz-bar-fill" class="h-full bg-teal-600 transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="quiz-question-box" class="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <span id="quiz-q-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+          ABC & Priority
+        </span>
+        <h3 id="quiz-q-text" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug"></h3>
+        <div id="quiz-options-list" class="space-y-2.5"></div>
+
+        <div id="quiz-rationale-panel" class="hidden p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 space-y-1">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 dark:text-teal-300">
+            💡 Clinical Rationale (Ibsa Sababa Deebii)
+          </div>
+          <p id="quiz-rationale-body" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button id="quiz-next-btn" class="hidden px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow transition">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <!-- Final Results Card -->
+      <div id="quiz-summary-box" class="hidden bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md text-center space-y-4">
+        <div class="text-5xl">🏆</div>
+        <h3 class="text-2xl font-black text-slate-900 dark:text-white">Exit Exam Quiz Completed!</h3>
+        <p id="quiz-summary-text" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium"></p>
+        <div class="inline-block px-6 py-3 rounded-2xl bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-teal-800">
+          <span id="quiz-summary-pct" class="text-3xl font-black text-teal-600 dark:text-teal-400">0%</span>
+        </div>
+        <div>
+          <button id="quiz-retake-btn" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow transition">
+            Take Quiz Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ABC & EMERGENCY CLINICAL REFERENCE ==================== -->
+    <section id="panel-abc" class="tab-panel hidden space-y-6">
+      <div class="bg-gradient-to-br from-teal-700 via-teal-800 to-slate-900 text-white p-5 sm:p-6 rounded-2xl shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider">Primary Survey & Triage</span>
+          <span class="text-xs font-semibold text-teal-200">Yoom ABC Jalqaba Laalla?</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black">When & How to Assess ABCs First</h2>
+        <p class="text-sm text-teal-100 mt-1.5 leading-relaxed">
+          Assess <strong>ABC</strong> first in acute emergencies involving the <strong>airway/throat, lungs/breathing, heart/circulation, brain (unconscious/seizure), or severe trauma/burns</strong>. Use <strong>C-A-B</strong> in cardiac arrest (no pulse) or massive external hemorrhage.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+          <div class="bg-white/10 p-4 rounded-xl border border-white/15">
+            <div class="text-base font-black text-amber-300">A — Airway (Karaa Qilleensaa)</div>
+            <p class="text-xs text-slate-100 mt-1.5 leading-relaxed">
+              Check patency, stridor, secretions, foreign body. Head-tilt chin-lift if no trauma; <strong>Jaw-thrust</strong> if C-spine injury suspected. Suction & secure airway.
+            </p>
+          </div>
+          <div class="bg-white/10 p-4 rounded-xl border border-white/15">
+            <div class="text-base font-black text-cyan-300">B — Breathing (Hargansuu)</div>
+            <p class="text-xs text-slate-100 mt-1.5 leading-relaxed">
+              Assess RR, chest rise, SpO₂, retractions, cyanosis. Elevate head/Fowler's, administer O₂, ventilate with BVM if apneic.
+            </p>
+          </div>
+          <div class="bg-white/10 p-4 rounded-xl border border-white/15">
+            <div class="text-base font-black text-rose-300">C — Circulation (Marsaa Dhiigaa)</div>
+            <p class="text-xs text-slate-100 mt-1.5 leading-relaxed">
+              Check pulses, capillary refill, BP, skin perfusion, bleeding. Control hemorrhage, establish IV/IO access, give isotonic fluids or start CPR.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Pediatric & Adult Vital Signs -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-3">🩺 Normal Vital Signs by Age</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                  <th class="py-2 pr-2 font-bold">Age Group</th>
+                  <th class="py-2 pr-2 font-bold">HR (bpm)</th>
+                  <th class="py-2 pr-2 font-bold">RR (/min)</th>
+                  <th class="py-2 font-bold">SBP (mmHg)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="py-2 pr-2 font-semibold">Neonate (0–28d)</td><td class="py-2 pr-2">110–160</td><td class="py-2 pr-2">30–60</td><td class="py-2">60–80</td></tr>
+                <tr><td class="py-2 pr-2 font-semibold">Infant (1–12m)</td><td class="py-2 pr-2">100–150</td><td class="py-2 pr-2">25–40</td><td class="py-2">70–95</td></tr>
+                <tr><td class="py-2 pr-2 font-semibold">Toddler (1–3y)</td><td class="py-2 pr-2">80–130</td><td class="py-2 pr-2">20–30</td><td class="py-2">80–100</td></tr>
+                <tr><td class="py-2 pr-2 font-semibold">Preschool (3–5y)</td><td class="py-2 pr-2">80–120</td><td class="py-2 pr-2">20–25</td><td class="py-2">85–105</td></tr>
+                <tr><td class="py-2 pr-2 font-semibold">School Age (6–12y)</td><td class="py-2 pr-2">70–110</td><td class="py-2 pr-2">18–22</td><td class="py-2">90–115</td></tr>
+                <tr><td class="py-2 pr-2 font-semibold">Adult (&gt;18y)</td><td class="py-2 pr-2">60–100</td><td class="py-2 pr-2">12–20</td><td class="py-2">90–120</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Essential Drug Antidotes -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-3">💊 Common Drug Antidotes</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                  <th class="py-2 pr-3 font-bold">Drug / Overdose</th>
+                  <th class="py-2 font-bold text-teal-700 dark:text-teal-400">Antidote</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="py-2 pr-3 font-medium">Opioids (Morphine, Pethidine)</td><td class="py-2 font-bold text-teal-700 dark:text-teal-300">Naloxone</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Magnesium Sulfate (MgSO₄)</td><td class="py-2 font-bold text-teal-700 dark:text-teal-300">Calcium Gluconate</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Heparin</td><td class="py-2 font-bold text-teal-700 dark:text-teal-300">Protamine Sulfate</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Warfarin</td><td class="py-2 font-bold text-teal-700 dark:text-teal-300">Vitamin K (Phytomenadione)</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Paracetamol (Acetaminophen)</td><td class="py-2 font-bold text-teal-700 dark:text-teal-300">N-Acetylcysteine</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Organophosphates</td><td class="py-2 font-bold text-teal-700 dark:text-teal-300">Atropine + Pralidoxime</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. DOWNLOAD, OFFLINE & APK PACKAGING GUIDE ==================== -->
+    <section id="panel-install" class="tab-panel hidden max-w-4xl mx-auto space-y-5">
+      <div class="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+              Download & Install Abdi Nursing Education
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              Created by <strong>ABDI MUSA BILAL</strong> • Standalone single-file HTML web app
+            </p>
+          </div>
+          <button
+            id="guide-download-btn"
+            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-600 hover:bg-teal-700 text-white shadow transition flex items-center gap-2"
+          >
+            <span>⬇️</span>
+            <span>Download Abdi_Nursing_Education.html</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <div class="text-sm font-extrabold text-teal-700 dark:text-teal-400">1. Offline Browser File (.html)</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Click <strong>Download App (.html)</strong> to save <code>Abdi_Nursing_Education.html</code> to your Downloads folder. Open it anytime in Chrome, Edge, or Safari—even offline—to review notes and custom cards saved in localStorage.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <div class="text-sm font-extrabold text-indigo-700 dark:text-indigo-400">2. Add to Home Screen (Mobile/PC)</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Android Chrome:</strong> Tap the three-dot menu (⋮) → <em>Add to Home screen</em> or <em>Install app</em>.<br/>
+              <strong>Desktop (Chrome/Edge):</strong> Click the install icon in the address bar or menu → <em>Create shortcut</em>.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <div class="text-sm font-extrabold text-rose-700 dark:text-rose-400">3. Wrap as Android APK</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Host the <code>.html</code> file on a free static host (e.g., GitHub Pages / Netlify) or bundle it inside a <strong>Flutter WebView</strong>, <strong>Web2App</strong>, or <strong>WebintoApp</strong> wrapper project to build a standalone Android <code>.apk</code> package.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9-Point Clinical Matrix Modal -->
+  <div id="matrix-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[90vh] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900">
+        <div>
+          <span id="modal-domain-tag" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300"></span>
+          <h3 id="modal-card-title" class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1"></h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modal-save-btn" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 hover:bg-amber-100 transition">
+            ☆ Bookmark
+          </button>
+          <button id="modal-close-btn" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 transition">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div id="modal-matrix-body" class="p-5 overflow-y-auto">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <div class="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 flex justify-around py-2 px-1">
+    <button data-tab="notes" class="mob-tab flex flex-col items-center text-[10px] font-bold text-teal-600 dark:text-teal-400">
+      <span class="text-base">📘</span>
+      <span>Matrix</span>
+    </button>
+    <button data-tab="notebook" class="mob-tab flex flex-col items-center text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+      <span class="text-base">📒</span>
+      <span>Sheet</span>
+    </button>
+    <button data-tab="custom" class="mob-tab flex flex-col items-center text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+      <span class="text-base">✍️</span>
+      <span>Custom</span>
+    </button>
+    <button data-tab="quiz" class="mob-tab flex flex-col items-center text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+      <span class="text-base">📝</span>
+      <span>Quiz</span>
+    </button>
+    <button data-tab="abc" class="mob-tab flex flex-col items-center text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+      <span class="text-base">🚨</span>
+      <span>ABCs</span>
+    </button>
+    <button data-tab="install" class="mob-tab flex flex-col items-center text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+      <span class="text-base">⬇️</span>
+      <span>App</span>
+    </button>
+  </div>
+
+  <script>
+    /**
+     * Core 9-Point Clinical Matrix Dataset across all 7 BSc Nursing Domains
+     */
+    const CLINICAL_CONDITIONS = [
+      {
+        id: 'medsurg-pneumonia',
+        domain: 'Medical-Surgical',
+        title: 'Community-Acquired Pneumonia (CAP) & Acute Bronchitis',
+        definition: 'Acute infection/inflammation of lung parenchyma (alveolar consolidation in pneumonia) or bronchial airways (bronchitis).',
+        causes: 'Streptococcus pneumoniae, Haemophilus influenzae, Mycoplasma pneumoniae, influenza/RSV viruses, smoking.',
+        symptoms: 'High fever, chills, cough with purulent or rusty sputum, pleuritic chest pain, dyspnea, tachypnea, crackles/wheezing.',
+        alternative: 'Tab. Amoxicillin-Clavulanate 625 mg TDS × 5–7d or Tab. Levofloxacin 500 mg OD × 5–7d; Nebulized Salbutamol if bronchospasm.',
+        diagnosis: 'Ineffective airway clearance r/t thick bronchial secretions; Impaired gas exchange r/t alveolar exudate.',
+        action: 'Assess airway & SpO₂ immediately, elevate head of bed (Semi/High Fowler’s), administer humidified O₂, obtain cultures before antibiotics.',
+        intervention: 'Encourage deep breathing, incentive spirometry, and oral/IV hydration; monitor ABGs, respiratory rate, and sputum characteristics.',
+        rx: 'Tab. Amoxicillin 1 g TDS × 5–7d + Tab. Azithromycin 500 mg OD × 3–5d; Tab. Paracetamol 500 mg TDS (SOS).',
+        complications: 'Pleural effusion, empyema, acute respiratory failure, bacteremia/septic shock.',
+        adr: 'Amoxicillin: rash/anaphylaxis, diarrhea. Azithromycin: GI upset, QT prolongation. Levofloxacin: tendinopathy, dizziness.'
+      },
+      {
+        id: 'medsurg-pud',
+        domain: 'Medical-Surgical',
+        title: 'Peptic Ulcer Disease (PUD) & Acute Gastritis',
+        definition: 'Mucosal break or ulceration in the stomach (gastric) or proximal duodenum (duodenal) from acid-pepsin injury.',
+        causes: 'Helicobacter pylori infection, NSAIDs/Aspirin use, smoking, alcohol, severe physiological stress.',
+        symptoms: 'Burning epigastric pain (duodenal relieved by food/antacids; gastric worsened by food), bloating, nausea, heartburn, melena.',
+        alternative: 'Tab. Pantoprazole 40 mg OD or Famotidine 20 mg BD; Syr. Sucralfate 10 mL QID; Metronidazole 500 mg TDS.',
+        diagnosis: 'Acute pain r/t gastric mucosal irritation; Risk for deficient fluid volume r/t upper GI bleeding.',
+        action: 'Assess vital signs for orthostasis/shock if bleeding suspected, keep NPO during acute hemorrhage, secure large-bore IV access.',
+        intervention: 'Administer acid suppression/cytoprotective therapy, monitor stool color and hemoglobin/hematocrit, educate to avoid NSAIDs.',
+        rx: 'Tab. Omeprazole 20 mg BD + Tab. Clarithromycin 500 mg BD + Tab. Amoxicillin 1 g BD × 14d (H. pylori); Antacid 10 mL PRN.',
+        complications: 'GI hemorrhage, ulcer perforation (sudden severe rigid abdomen), gastric outlet obstruction.',
+        adr: 'Omeprazole: headache, diarrhea, hypomagnesemia. Clarithromycin: metallic taste. Metronidazole: alcohol disulfiram reaction.'
+      },
+      {
+        id: 'medsurg-ami',
+        domain: 'Medical-Surgical',
+        title: 'Acute Myocardial Infarction (AMI)',
+        definition: 'Myocardial cell ischemia and necrosis caused by sudden coronary artery occlusion.',
+        causes: 'Coronary atherosclerosis with thrombus, coronary vasospasm, embolism.',
+        symptoms: 'Crushing substernal chest pain radiating to left arm/jaw, diaphoresis, dyspnea, nausea, anxiety.',
+        alternative: 'Clopidogrel if Aspirin intolerant; IV Beta-blockers (Metoprolol); Thrombolytics (Alteplase) if PCI unavailable.',
+        diagnosis: 'Decreased cardiac output r/t myocardial ischemia; Acute pain r/t reduced coronary blood flow.',
+        action: 'Obtain 12-lead ECG stat, give O₂ if SpO₂ <90%, chewable Aspirin 325 mg, Sublingual Nitroglycerin (if SBP >90 mmHg), IV analgesia.',
+        intervention: 'Continuous ECG telemetry for arrhythmias, monitor serial Troponin & BP, prepare for emergent PCI or thrombolysis.',
+        rx: 'Chewable Aspirin 325 mg + Sublingual Nitroglycerin + IV Morphine/analgesia + Heparin + Beta-blocker/Statin.',
+        complications: 'Ventricular fibrillation, cardiogenic shock, heart failure, pericarditis.',
+        adr: 'Nitroglycerin: hypotension, headache. Morphine: respiratory depression. Thrombolytics: bleeding.'
+      },
+      {
+        id: 'ped-bronchiolitis',
+        domain: 'Pediatric',
+        title: 'Pediatric Acute Bronchiolitis (RSV)',
+        definition: 'Acute viral lower respiratory tract infection in infants (<2 years) causing small airway inflammation and mucus obstruction.',
+        causes: 'Respiratory Syncytial Virus (RSV), rhinovirus, parainfluenza virus.',
+        symptoms: 'Wheezing, tachypnea (>60/min), nasal flaring, chest retractions, grunting, cough, poor feeding.',
+        alternative: 'Nebulized 3% Hypertonic Saline; IV fluids if tachypneic/poor intake; Palivizumab prophylaxis in high-risk infants.',
+        diagnosis: 'Ineffective airway clearance r/t mucus & bronchospasm; Risk for deficient fluid volume r/t poor feeding.',
+        action: 'Elevate head 30–45°, gentle suctioning of nares/mouth, continuous SpO₂ monitoring, humidified O₂ (target >90–92%).',
+        intervention: 'Maintain contact/droplet isolation, monitor respiratory effort and apnea, avoid aspiration during feeds.',
+        rx: 'Humidified O₂ + gentle nasal suctioning + IV/oral hydration + Nebulized 3% Hypertonic Saline.',
+        complications: 'Apnea, acute respiratory failure, dehydration, secondary bacterial pneumonia.',
+        adr: 'Bronchodilator trials (if used): tachycardia, tremors. Overhydration: fluid overload/pulmonary edema.'
+      },
+      {
+        id: 'ped-dehydration',
+        domain: 'Pediatric',
+        title: 'Pediatric Dehydration & Acute Gastroenteritis',
+        definition: 'Fluid and electrolyte depletion in children resulting from vomiting and/or diarrhea.',
+        causes: 'Rotavirus, Norovirus, E. coli, Salmonella, poor hygiene/contaminated water.',
+        symptoms: 'Sunken fontanelle/eyes, dry mucous membranes, poor skin turgor, delayed capillary refill, lethargy, oliguria.',
+        alternative: 'Ondansetron for persistent vomiting; Tab. Ciprofloxacin 500 mg BD × 3–5d if bacterial dysentery indicated.',
+        diagnosis: 'Deficient fluid volume r/t excessive GI fluid losses; Risk for impaired skin integrity.',
+        action: 'Assess perfusion and weight, establish IV/IO access immediately in severe dehydration, give 20 mL/kg isotonic bolus (0.9% NS/LR).',
+        intervention: 'Administer ORS for mild/moderate cases, strict hourly I&O, daily weight, monitor electrolytes (Na⁺, K⁺) and diaper skin care.',
+        rx: 'ORS after loose stools + Tab. Zinc 20 mg OD × 10–14d (10 mg if <6 mo); IV 0.9% NS or Lactated Ringer’s in severe dehydration.',
+        complications: 'Hypovolemic shock, electrolyte imbalances, acute kidney injury.',
+        adr: 'Rapid fluid bolus: pulmonary congestion/overload. Ondansetron: headache, QT prolongation.'
+      },
+      {
+        id: 'mat-preeclampsia',
+        domain: 'Maternity',
+        title: 'Preeclampsia & Eclampsia',
+        definition: 'Pregnancy hypertension (≥140/90 mmHg after 20 weeks) with proteinuria or end-organ signs; seizures define eclampsia.',
+        causes: 'Abnormal placentation, spiral artery insufficiency, maternal endothelial dysfunction.',
+        symptoms: 'Severe headache, blurred vision/scotoma, epigastric/RUQ pain, hyperreflexia (3+/4+), edema; tonic-clonic seizures in eclampsia.',
+        alternative: 'IV Hydralazine or oral Nifedipine if Labetalol is contraindicated (e.g., asthma).',
+        diagnosis: 'Risk for maternal/fetal injury r/t hypertension and seizures; Ineffective uteroplacental perfusion.',
+        action: 'Initiate seizure precautions, position in left lateral tilt, administer IV Magnesium Sulfate as prescribed, monitor fetal heart rate.',
+        intervention: 'Check DTRs, respiratory rate (≥12/min), and urine output (≥30 mL/hr); keep Calcium Gluconate at bedside; prepare for birth.',
+        rx: 'IV Magnesium Sulfate (seizure prophylaxis/control) + IV Labetalol for severe BP; definitive management is delivery.',
+        complications: 'Eclamptic seizures, HELLP syndrome, placental abruption, stroke.',
+        adr: 'Magnesium toxicity: absent DTRs, respiratory depression, oliguria. Labetalol: hypotension, bradycardia.'
+      },
+      {
+        id: 'mh-nms',
+        domain: 'Mental Health',
+        title: 'Neuroleptic Malignant Syndrome (NMS)',
+        definition: 'Rare, life-threatening reaction to antipsychotic medications marked by hyperthermia and severe muscle rigidity.',
+        causes: 'High-potency antipsychotics (e.g., Haloperidol), rapid dose changes, dehydration.',
+        symptoms: 'High fever, "lead-pipe" muscle rigidity, altered mental status, autonomic instability (tachycardia, labile BP), elevated CPK.',
+        alternative: 'Bromocriptine or Benzodiazepines alongside supportive cooling and hydration.',
+        diagnosis: 'Hyperthermia r/t antipsychotic-induced dopamine blockade; Risk for acute kidney injury.',
+        action: 'STOP the antipsychotic immediately, start external cooling measures, and begin rapid IV fluid hydration.',
+        intervention: 'Monitor continuous ECG, temperature, CPK, and urine output (watch for myoglobinuria/rhabdomyolysis).',
+        rx: 'Discontinue antipsychotic + IV Dantrolene + IV hydration & cooling.',
+        complications: 'Rhabdomyolysis, acute renal failure, dysrhythmias, respiratory failure.',
+        adr: 'Dantrolene: hepatotoxicity, muscle weakness. Bromocriptine: hypotension, nausea.'
+      },
+      {
+        id: 'comm-tb',
+        domain: 'Community Health',
+        title: 'Pulmonary Tuberculosis (DOTS)',
+        definition: 'Chronic infectious disease caused by Mycobacterium tuberculosis primarily affecting the lungs.',
+        causes: 'Mycobacterium tuberculosis airborne droplet transmission; higher risk in HIV, malnutrition, crowded settings.',
+        symptoms: 'Cough ≥2–3 weeks, hemoptysis, evening fever, night sweats, weight loss, fatigue.',
+        alternative: 'Regimen adjustment per national TB guidelines with specialist review if drug resistance or hepatotoxicity occurs.',
+        diagnosis: 'Ineffective airway clearance; Risk for transmission of infection; Risk for non-adherence.',
+        action: 'Ensure airborne infection control/masking, collect sputum samples properly, educate patient and household contacts.',
+        intervention: 'Support DOTS adherence, monitor liver enzymes and visual/neurological symptoms, screen family contacts.',
+        rx: 'First-line anti-TB regimen (Rifampicin, Isoniazid, Pyrazinamide, Ethambutol) + Pyridoxine (Vitamin B6).',
+        complications: 'Miliary TB, pleural effusion, drug-resistant TB, respiratory compromise.',
+        adr: 'Rifampicin: orange-red body fluids, hepatotoxicity. Isoniazid: peripheral neuropathy. Ethambutol: optic neuritis.'
+      },
+      {
+        id: 'pharm-digoxin',
+        domain: 'Pharmacology',
+        title: 'Digoxin Therapy & Toxicity',
+        definition: 'Cardiac glycoside increasing myocardial contraction and slowing AV conduction; narrow therapeutic window.',
+        causes: 'Hypokalemia, renal dysfunction, drug interactions, dosing errors.',
+        symptoms: 'Anorexia, nausea, vomiting, blurred/yellow-green vision ("halos"), bradycardia, arrhythmias.',
+        alternative: 'Alternative heart failure/rate-control agents (e.g., Beta-blockers) per clinical indication.',
+        diagnosis: 'Decreased cardiac output r/t potential dysrhythmias; Risk for electrolyte imbalance.',
+        action: 'Count apical pulse for 1 full minute before giving; HOLD dose and notify provider if HR <60 bpm (adults) or outside pediatric age norm.',
+        intervention: 'Monitor serum K⁺ and Digoxin levels, observe ECG rhythm, educate on potassium-rich diet and toxicity signs.',
+        rx: 'Hold Digoxin; correct hypokalemia; Atropine for bradycardia; Digoxin Immune Fab for severe toxicity.',
+        complications: 'AV heart block, ventricular arrhythmias, cardiac arrest.',
+        adr: 'Bradycardia, arrhythmias, visual disturbances, GI symptoms.'
+      },
+      {
+        id: 'lead-triage',
+        domain: 'Leadership',
+        title: 'Nursing Prioritization, Delegation & Triage',
+        definition: 'Clinical decision-making to assign tasks safely and categorize patients by urgency during emergencies/disasters.',
+        causes: 'High patient acuity, limited resources, multi-patient or mass-casualty scenarios.',
+        symptoms: 'Red (Immediate/life-threatening), Yellow (Delayed/urgent), Green (Minor/ambulatory), Black (Expectant/deceased).',
+        alternative: 'Re-triage continuously as patient status changes; escalate unstable patients immediately to RN/physician.',
+        diagnosis: 'Risk for compromised patient safety r/t delayed care or improper task assignment.',
+        action: 'Apply ABCs first; RN retains assessment, evaluation, and patient teaching ("EAT") while delegating routine tasks appropriately.',
+        intervention: 'Reassess vital signs and response to interventions; verify delegation rights (Task, Circumstance, Person, Direction, Supervision).',
+        rx: 'Protocol-driven emergency stabilization & structured nursing delegation.',
+        complications: 'Delayed resuscitation, adverse events, scope-of-practice violations.',
+        adr: 'N/A (Accountability for safe delegation remains with the RN).'
+      }
+    ];
+
+    /**
+     * Exit Exam Quiz Questions
+     */
+    const EXIT_QUIZ_BANK = [
+      {
+        category: 'ABC & Priority',
+        stem: 'Which patient should the nurse assess FIRST upon arrival in the emergency unit?',
+        options: [
+          'A child sitting upright, drooling, with inspiratory stridor and muffled voice',
+          'A patient with a sprained ankle requesting an ice pack',
+          'A stable patient asking for discharge instructions',
+          'A patient with mild seasonal nasal congestion'
+        ],
+        answer: 0,
+        rationale: 'Airway obstruction is immediately life-threatening. Drooling, stridor, and upright posture signal acute upper airway compromise requiring urgent airway protection.'
+      },
+      {
+        category: 'ABC & Priority',
+        stem: 'A trauma patient with suspected cervical spine injury needs airway opening. Which maneuver should be used?',
+        options: [
+          'Head-tilt, chin-lift',
+          'Jaw-thrust without neck hyperextension',
+          'Blind finger sweep',
+          'Rapid neck rotation'
+        ],
+        answer: 1,
+        rationale: 'The jaw-thrust maneuver opens the airway while keeping the cervical spine aligned, preventing spinal cord injury.'
+      },
+      {
+        category: 'Medical-Surgical',
+        stem: 'A patient with pneumonia has SpO₂ 86% on room air, tachypnea, and crackles. What is the priority nursing action?',
+        options: [
+          'Place in High/Semi-Fowler’s position and administer supplemental O₂',
+          'Restrict all fluids for 24 hours',
+          'Delay oxygen until tomorrow morning’s rounds',
+          'Encourage lying flat supine'
+        ],
+        answer: 0,
+        rationale: 'Upright positioning promotes lung expansion and supplemental oxygen corrects hypoxemia (ABCs).'
+      },
+      {
+        category: 'Pediatric',
+        stem: 'An infant with severe gastroenteritis has sunken eyes, skin tenting, and lethargy. What is priority care?',
+        options: [
+          'Establish IV/IO access and administer isotonic fluid resuscitation as ordered',
+          'Give solid high-fiber foods immediately',
+          'Withhold fluids until discharge',
+          'Avoid monitoring urine output'
+        ],
+        answer: 0,
+        rationale: 'Severe dehydration requires prompt isotonic fluid resuscitation and close perfusion/urine output monitoring.'
+      },
+      {
+        category: 'Maternity',
+        stem: 'A pregnant client on IV Magnesium Sulfate has respiratory rate 10/min and absent patellar reflexes. What should the nurse do FIRST?',
+        options: [
+          'Stop the Magnesium Sulfate infusion and prepare Calcium Gluconate',
+          'Increase the Magnesium Sulfate drip rate',
+          'Ignore the findings as normal',
+          'Give an extra bolus without notifying the provider'
+        ],
+        answer: 0,
+        rationale: 'Respiratory depression and loss of deep tendon reflexes indicate Magnesium toxicity; stop the infusion immediately and have Calcium Gluconate ready.'
+      },
+      {
+        category: 'Pharmacology',
+        stem: 'Before administering Digoxin, the nurse notes an apical pulse of 52 bpm in an adult patient. What is the correct action?',
+        options: [
+          'Hold the Digoxin dose and notify the healthcare provider',
+          'Administer a double dose',
+          'Give the medication without checking electrolytes',
+          'Shake the patient to raise the heart rate'
+        ],
+        answer: 0,
+        rationale: 'An adult apical pulse below 60 bpm is a key precaution/sign of potential toxicity; hold the dose and notify the prescriber.'
+      }
+    ];
+
+    /**
+     * Bilingual Labels (English + Afaan Oromoo)
+     */
+    const UI_LABELS = {
+      en: {
+        subtitle: 'BSc Nursing Clinical Matrix & Exit Exam Preparation Hub',
+        tab_notes: '9-Point Study Matrix',
+        tab_notebook: 'Notebook Sheet (Symptoms / Rx / Alt)',
+        tab_custom: 'Custom Notes',
+        tab_quiz: 'Exit Exam Quiz',
+        tab_abc: 'ABC & Emergency Guide',
+        tab_install: 'Install / APK Guide',
+        saved_filter: 'Bookmarked',
+        metric_total: 'Clinical Conditions',
+        metric_domains: 'Core Domains',
+        metric_custom: 'Saved Custom Notes',
+        metric_quiz: 'Best Exit Quiz',
+        nb_heading: 'Lined Study Notebook Sheet (Medical D\'se Layout)',
+        nb_sub: 'Structured with Symptoms, Rx (Regimen), and Alternative columns for rapid revision & printing.',
+        print_sheet: 'Print / Save PDF',
+        custom_title: 'Add & Manage Custom Nursing Notes',
+        custom_sub: 'Create your own 9-point condition cards. Automatically stored in your browser\'s localStorage.',
+        quiz_heading: 'BSc Nursing Exit Exam Practice Quiz'
+      },
+      om: {
+        subtitle: 'Qophii Exit Exam fi Yaadannoo Kiliinikaa BSc Nursing',
+        tab_notes: 'Maatiriksii Qabxii 9',
+        tab_notebook: 'Waraqaa Yaadannoo (Mallattoo / Rx / Alt)',
+        tab_custom: 'Yaadannoo Dabalataa',
+        tab_quiz: 'Shaakala Exit Exam',
+        tab_abc: 'Qajeelfama ABC fi Ariifachiisaa',
+        tab_install: 'Buufachuu / APK',
+        saved_filter: 'Kan Filataman',
+        metric_total: 'Dhukkuboota Waliigalaa',
+        metric_domains: 'Gosa Barnootaa',
+        metric_custom: 'Yaadannoo Olkaa’ame',
+        metric_quiz: 'Qabxii Quiz Ol’aanaa',
+        nb_heading: 'Waraqaa Yaadannoo Sarara Qabu (Medical D\'se)',
+        nb_sub: 'Mallattoo dhukkubaa (Symptoms), Qoricha (Rx), fi Filannoo (Alternative) qabatee qophaa’e.',
+        print_sheet: 'Maxxansi / PDF',
+        custom_title: 'Yaadannoo Nursing Haarawaa Dabali & Bulchi',
+        custom_sub: 'Kaardii qabxii 9 mataa keetii uumi; bilbila/kompiitara kee irratti ni olkaa’ama.',
+        quiz_heading: 'Shaakala Qormaata Exit Exam BSc Nursing'
+      }
+    };
+
+    const DOMAINS = [
+      'All',
+      'Medical-Surgical',
+      'Pediatric',
+      'Maternity',
+      'Mental Health',
+      'Community Health',
+      'Pharmacology',
+      'Leadership'
+    ];
+
+    // Persistent App State
+    const appState = {
+      lang: 'en',
+      activeTab: 'notes',
+      selectedDomain: 'All',
+      search: '',
+      onlySaved: false,
+      customNotes: JSON.parse(localStorage.getItem('abdi_nursing_custom_v1') || '[]'),
+      bookmarks: JSON.parse(localStorage.getItem('abdi_nursing_bookmarks_v1') || '[]'),
+      bestQuizPct: parseInt(localStorage.getItem('abdi_nursing_best_quiz_v1') || '0', 10),
+      quiz: {
+        category: 'All',
+        items: [...EXIT_QUIZ_BANK],
+        index: 0,
+        score: 0,
+        answered: 0
+      }
+    };
+
+    function getAllNotes() {
+      return [...appState.customNotes, ...CLINICAL_CONDITIONS];
+    }
+
+    // Toast notification helper
+    function notify(message, icon = '✅') {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      banner.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    /**
+     * Generates and triggers a direct download of this standalone HTML app
+     */
+    function downloadStandaloneHtml() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = 'Abdi_Nursing_Education.html';
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        notify('Downloaded Abdi_Nursing_Education.html!', '⬇️');
+      } catch (err) {
+        notify('Could not trigger download in this browser view.', '⚠️');
+      }
+    }
+
+    function applyLanguage() {
+      const dict = UI_LABELS[appState.lang];
+      document.getElementById('header-subtitle').textContent = dict.subtitle;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('lang-btn-label').textContent = appState.lang === 'en' ? 'EN / Oromoo' : 'Afaan Oromoo';
+    }
+
+    function renderDomainFilters() {
+      const container = document.getElementById('domain-pills');
+      container.innerHTML = DOMAINS.map(domain => {
+        const active = appState.selectedDomain === domain;
+        return `
+          <button
+            onclick="selectDomain('${domain}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+              active
+                ? 'bg-teal-600 text-white shadow-sm'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+            }"
+          >
+            ${domain}
+          </button>
+        `;
+      }).join('');
+
+      const nbSelect = document.getElementById('notebook-domain-select');
+      const prev = nbSelect.value || 'Medical-Surgical';
+      nbSelect.innerHTML = DOMAINS.filter(d => d !== 'All').map(d => `
+        <option value="${d}" ${d === prev ? 'selected' : ''}>${d} Nursing</option>
+      `).join('');
+    }
+
+    function selectDomain(domain) {
+      appState.selectedDomain = domain;
+      renderDomainFilters();
+      renderConditionsGrid();
+    }
+
+    function renderConditionsGrid() {
+      const all = getAllNotes();
+      const q = appState.search.toLowerCase().trim();
+
+      const filtered = all.filter(item => {
+        const domainOk = appState.selectedDomain === 'All' || item.domain === appState.selectedDomain;
+        const savedOk = !appState.onlySaved || appState.bookmarks.includes(item.id);
+        const searchOk =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.domain.toLowerCase().includes(q) ||
+          item.symptoms.toLowerCase().includes(q) ||
+          item.rx.toLowerCase().includes(q) ||
+          item.alternative.toLowerCase().includes(q) ||
+          item.action.toLowerCase().includes(q);
+        return domainOk && savedOk && searchOk;
+      });
+
+      document.getElementById('metric-total').textContent = all.length;
+      document.getElementById('metric-custom').textContent = appState.customNotes.length;
+      document.getElementById('metric-quiz').textContent = `${appState.bestQuizPct}%`;
+      document.getElementById('bookmark-badge').textContent = appState.bookmarks.length;
+
+      const grid = document.getElementById('conditions-grid');
+      const empty = document.getElementById('no-conditions-state');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const saved = appState.bookmarks.includes(item.id);
+        return `
+          <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm hover:shadow-md hover:border-teal-400 dark:hover:border-teal-600 transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200/70 dark:border-teal-800/70">
+                  ${item.domain}
+                </span>
+                <button
+                  onclick="toggleBookmark('${item.id}')"
+                  class="px-2 py-1 rounded-lg text-xs font-bold transition ${saved ? 'bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-300' : 'text-slate-400 hover:text-amber-500'}"
+                  title="Bookmark condition"
+                >
+                  ${saved ? '★ Saved' : '☆ Save'}
+                </button>
+              </div>
+
+              <h3 onclick="openMatrixModal('${item.id}')" class="cursor-pointer text-base font-extrabold text-slate-900 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 transition">
+                ${item.title}
+              </h3>
+
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                ${item.definition}
+              </p>
+
+              <div class="mt-3 p-2.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/35 border border-rose-200/70 dark:border-rose-800/50">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">
+                  ⚡ Priority Action
+                </div>
+                <p class="text-xs text-slate-800 dark:text-slate-200 mt-0.5 line-clamp-2 font-medium">
+                  ${item.action}
+                </p>
+              </div>
+            </div>
+
+            <button
+              onclick="openMatrixModal('${item.id}')"
+              class="w-full py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-teal-600 hover:text-white dark:hover:bg-teal-600 text-slate-800 dark:text-slate-200 text-xs font-extrabold transition"
+            >
+              View 9-Point Clinical Matrix →
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleBookmark(id) {
+      if (appState.bookmarks.includes(id)) {
+        appState.bookmarks = appState.bookmarks.filter(x => x !== id);
+        notify('Removed bookmark', '☆');
+      } else {
+        appState.bookmarks.push(id);
+        notify('Bookmarked for quick review', '⭐');
+      }
+      localStorage.setItem('abdi_nursing_bookmarks_v1', JSON.stringify(appState.bookmarks));
+      renderConditionsGrid();
+    }
+
+    function openMatrixModal(id) {
+      const item = getAllNotes().find(n => n.id === id);
+      if (!item) return;
+
+      document.getElementById('modal-domain-tag').textContent = `${item.domain} Nursing • Abdi Nursing Education`;
+      document.getElementById('modal-card-title').textContent = item.title;
+
+      const saveBtn = document.getElementById('modal-save-btn');
+      const isSaved = appState.bookmarks.includes(item.id);
+      saveBtn.textContent = isSaved ? '★ Saved' : '☆ Bookmark';
+      saveBtn.onclick = () => {
+        toggleBookmark(item.id);
+        openMatrixModal(item.id);
+      };
+
+      const rows = [
+        { n: '1', label: 'Definition (Hiika)', val: item.definition, cls: 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700' },
+        { n: '2', label: 'Causes (Sababoota)', val: item.causes, cls: 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700' },
+        { n: '3', label: 'Symptoms (Mallattoolee)', val: item.symptoms, cls: 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700' },
+        { n: '4', label: 'Priority Nursing Diagnosis', val: item.diagnosis, cls: 'bg-indigo-50/70 dark:bg-indigo-950/35 border-indigo-200 dark:border-indigo-800' },
+        { n: '5', label: 'Priority Nursing Action (Tarkaanfii Jalqabaa)', val: item.action, cls: 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800' },
+        { n: '6', label: 'Priority Nursing Intervention', val: item.intervention, cls: 'bg-teal-50/70 dark:bg-teal-950/35 border-teal-200 dark:border-teal-800' },
+        { n: '7', label: 'Treatment / Rx & Alternative', val: `Rx: ${item.rx} | Alternative: ${item.alternative}`, cls: 'bg-emerald-50/70 dark:bg-emerald-950/35 border-emerald-200 dark:border-emerald-800' },
+        { n: '8', label: 'Complications', val: item.complications || 'Monitor closely for complications.', cls: 'bg-amber-50/70 dark:bg-amber-950/35 border-amber-200 dark:border-amber-800' },
+        { n: '9', label: 'Adverse Drug Reactions (ADRs)', val: item.adr, cls: 'bg-rose-50/60 dark:bg-rose-950/25 border-rose-200 dark:border-rose-800' }
+      ];
+
+      document.getElementById('modal-matrix-body').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          ${rows.map(r => `
+            <div class="p-3.5 rounded-2xl border ${r.cls} ${r.n === '5' || r.n === '7' ? 'md:col-span-2' : ''}">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 dark:text-teal-300">
+                ${r.n}. ${r.label}
+              </div>
+              <p class="text-sm text-slate-800 dark:text-slate-100 mt-1 leading-relaxed font-medium">
+                ${r.val}
+              </p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const modal = document.getElementById('matrix-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMatrixModal() {
+      const modal = document.getElementById('matrix-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Renders the lined notebook sheet with Symptoms, Rx, and Alternative columns
+     */
+    function renderNotebookSheet() {
+      const domain = document.getElementById('notebook-domain-select').value || 'Medical-Surgical';
+      document.getElementById('sheet-title').textContent = `${domain} Nursing — Clinical Notes`;
+
+      const list = getAllNotes().filter(item => item.domain === domain);
+      const container = document.getElementById('notebook-rows');
+
+      if (!list.length) {
+        container.innerHTML = `<p class="font-hand text-xl text-slate-600 dark:text-slate-300">No items found for ${domain}.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => `
+        <div class="pb-4 border-b border-blue-900/20 dark:border-slate-700">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-full border-2 border-blue-900 dark:border-teal-400 text-blue-950 dark:text-teal-300 font-extrabold text-xs flex items-center justify-center shrink-0">
+              ${idx + 1}
+            </span>
+            <h4 class="font-hand text-xl sm:text-2xl font-bold text-blue-950 dark:text-teal-300 underline decoration-blue-800/40">
+              ${item.title}
+            </h4>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100">
+            <div class="md:border-r border-blue-900/20 dark:border-slate-700 pr-2 space-y-1">
+              <div class="font-extrabold text-blue-900 dark:text-teal-300 underline">Symptoms & Priority Care:</div>
+              <p><strong>Symptoms:</strong> ${item.symptoms}</p>
+              <p><strong>Priority Action:</strong> ${item.action}</p>
+            </div>
+
+            <div class="md:border-r border-blue-900/20 dark:border-slate-700 pr-2 space-y-1">
+              <div class="font-extrabold text-emerald-800 dark:text-emerald-300 underline">Rx (Treatment):</div>
+              <p>${item.rx}</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Intervention:</strong> ${item.intervention}</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="font-extrabold text-indigo-800 dark:text-indigo-300 underline">Alternative & ADRs:</div>
+              <p><strong>Alternative:</strong> ${item.alternative}</p>
+              <p class="text-rose-700 dark:text-rose-400"><strong>ADRs:</strong> ${item.adr}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCustomNotesList() {
+      const box = document.getElementById('custom-notes-list');
+      if (!appState.customNotes.length) {
+        box.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400">No custom notes added yet. Use the form above to create one.</p>`;
+        return;
+      }
+
+      box.innerHTML = appState.customNotes.map(note => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300">${note.domain}</span>
+            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white mt-1">${note.title}</h4>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="openMatrixModal('${note.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white hover:bg-teal-700 transition">Open</button>
+            <button onclick="removeCustomNote('${note.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 hover:bg-rose-200 transition">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeCustomNote(id) {
+      appState.customNotes = appState.customNotes.filter(n => n.id !== id);
+      appState.bookmarks = appState.bookmarks.filter(b => b !== id);
+      localStorage.setItem('abdi_nursing_custom_v1', JSON.stringify(appState.customNotes));
+      localStorage.setItem('abdi_nursing_bookmarks_v1', JSON.stringify(appState.bookmarks));
+      renderCustomNotesList();
+      renderConditionsGrid();
+      renderNotebookSheet();
+      notify('Custom note deleted', '🗑️');
+    }
+
+    // ==================== QUIZ ENGINE ====================
+    function startQuiz(category = 'All') {
+      appState.quiz.category = category;
+      const pool = category === 'All'
+        ? [...EXIT_QUIZ_BANK]
+        : EXIT_QUIZ_BANK.filter(q => q.category === category);
+
+      appState.quiz.items = pool.sort(() => Math.random() - 0.5);
+      appState.quiz.index = 0;
+      appState.quiz.score = 0;
+      appState.quiz.answered = 0;
+
+      document.getElementById('quiz-question-box').classList.remove('hidden');
+      document.getElementById('quiz-summary-box').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const { items, index, score, answered } = appState.quiz;
+      const q = items[index];
+      document.getElementById('quiz-q-counter').textContent = `Question ${index + 1} of ${items.length}`;
+      document.getElementById('quiz-score-counter').textContent = `Score: ${score} / ${answered}`;
+      document.getElementById('quiz-bar-fill').style.width = `${((index + 1) / items.length) * 100}%`;
+      document.getElementById('quiz-q-badge').textContent = q.category;
+      document.getElementById('quiz-q-text').textContent = q.stem;
+      document.getElementById('quiz-rationale-panel').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const keys = ['A', 'B', 'C', 'D'];
+      document.getElementById('quiz-options-list').innerHTML = q.options.map((opt, idx) => `
+        <button
+          onclick="answerQuiz(${idx})"
+          class="quiz-choice w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-teal-500 transition flex items-start gap-3 text-sm font-medium"
+        >
+          <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-extrabold text-xs flex items-center justify-center shrink-0">${keys[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function answerQuiz(choiceIdx) {
+      const q = appState.quiz.items[appState.quiz.index];
+      const btns = document.querySelectorAll('.quiz-choice');
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:border-teal-500');
+        if (idx === q.answer) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-900', 'dark:text-emerald-200', 'font-bold');
+        } else if (idx === choiceIdx) {
+          btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/60', 'text-rose-900', 'dark:text-rose-200');
+        }
+      });
+
+      appState.quiz.answered++;
+      if (choiceIdx === q.answer) appState.quiz.score++;
+
+      document.getElementById('quiz-score-counter').textContent = `Score: ${appState.quiz.score} / ${appState.quiz.answered}`;
+      document.getElementById('quiz-rationale-body').textContent = q.rationale;
+      document.getElementById('quiz-rationale-panel').classList.remove('hidden');
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.textContent = appState.quiz.index + 1 < appState.quiz.items.length ? 'Next Question →' : 'See Final Score 🏆';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function handleNextQuiz() {
+      if (appState.quiz.index + 1 < appState.quiz.items.length) {
+        appState.quiz.index++;
+        renderQuizQuestion();
+      } else {
+        const pct = Math.round((appState.quiz.score / appState.quiz.items.length) * 100);
+        if (pct > appState.bestQuizPct) {
+          appState.bestQuizPct = pct;
+          localStorage.setItem('abdi_nursing_best_quiz_v1', String(pct));
+          document.getElementById('metric-quiz').textContent = `${pct}%`;
+        }
+        document.getElementById('quiz-question-box').classList.add('hidden');
+        document.getElementById('quiz-summary-box').classList.remove('hidden');
+        document.getElementById('quiz-summary-text').textContent = `You answered ${appState.quiz.score} out of ${appState.quiz.items.length} questions accurately.`;
+        document.getElementById('quiz-summary-pct').textContent = `${pct}%`;
+      }
+    }
+
+    // Tab switching
+    function setActiveTab(tabName) {
+      appState.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.desk-tab').forEach(btn => {
+        if (btn.getAttribute('data-tab') === tabName) {
+          btn.classList.add('bg-teal-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+        } else {
+          btn.classList.remove('bg-teal-600', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+        }
+      });
+
+      document.querySelectorAll('.mob-tab').forEach(btn => {
+        if (btn.getAttribute('data-tab') === tabName) {
+          btn.classList.add('text-teal-600', 'dark:text-teal-400', 'font-bold');
+          btn.classList.remove('text-slate-500', 'dark:text-slate-400');
+        } else {
+          btn.classList.remove('text-teal-600', 'dark:text-teal-400', 'font-bold');
+          btn.classList.add('text-slate-500', 'dark:text-slate-400');
+        }
+      });
+
+      if (tabName === 'notebook') renderNotebookSheet();
+      if (tabName === 'custom') renderCustomNotesList();
+    }
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('abdi_nursing_theme_v1') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').textContent = '☀️';
+      }
+
+      renderDomainFilters();
+      renderConditionsGrid();
+      renderNotebookSheet();
+      renderCustomNotesList();
+      startQuiz('All');
+      setActiveTab('notes');
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => setActiveTab(btn.getAttribute('data-tab')));
+      });
+
+      document.getElementById('download-app-btn').addEventListener('click', downloadStandaloneHtml);
+      document.getElementById('guide-download-btn').addEventListener('click', downloadStandaloneHtml);
+
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('abdi_nursing_theme_v1', dark ? 'dark' : 'light');
+        document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+      });
+
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        appState.lang = appState.lang === 'en' ? 'om' : 'en';
+        applyLanguage();
+        notify(appState.lang === 'om' ? 'Afaan Oromoo UI labels active' : 'English UI labels active', '🌐');
+      });
+
+      const searchEl = document.getElementById('search-input');
+      const clearSearchEl = document.getElementById('clear-search-btn');
+      searchEl.addEventListener('input', e => {
+        appState.search = e.target.value;
+        clearSearchEl.classList.toggle('hidden', !appState.search);
+        if (appState.activeTab !== 'notes') setActiveTab('notes');
+        renderConditionsGrid();
+      });
+      clearSearchEl.addEventListener('click', () => {
+        searchEl.value = '';
+        appState.search = '';
+        clearSearchEl.classList.add('hidden');
+        renderConditionsGrid();
+      });
+
+      document.getElementById('bookmark-filter-btn').addEventListener('click', () => {
+        appState.onlySaved = !appState.onlySaved;
+        document.getElementById('bookmark-filter-btn').classList.toggle('ring-2', appState.onlySaved);
+        document.getElementById('bookmark-filter-btn').classList.toggle('ring-amber-400', appState.onlySaved);
+        renderConditionsGrid();
+      });
+
+      document.getElementById('notebook-domain-select').addEventListener('change', renderNotebookSheet);
+
+      document.getElementById('custom-note-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const created = {
+          id: 'custom-' + Date.now(),
+          title: document.getElementById('c-title').value.trim(),
+          domain: document.getElementById('c-domain').value,
+          definition: document.getElementById('c-def').value.trim(),
+          causes: document.getElementById('c-causes').value.trim(),
+          symptoms: document.getElementById('c-symptoms').value.trim(),
+          diagnosis: document.getElementById('c-dx').value.trim(),
+          action: document.getElementById('c-action').value.trim(),
+          intervention: document.getElementById('c-intervention').value.trim(),
+          rx: document.getElementById('c-rx').value.trim(),
+          alternative: 'Per clinical protocol / prescriber order',
+          complications: document.getElementById('c-comp').value.trim() || 'Monitor closely.',
+          adr: document.getElementById('c-adr').value.trim()
+        };
+
+        appState.customNotes.unshift(created);
+        localStorage.setItem('abdi_nursing_custom_v1', JSON.stringify(appState.customNotes));
+        e.target.reset();
+        renderConditionsGrid();
+        renderCustomNotesList();
+        notify('Saved custom 9-point nursing card!', '💾');
+      });
+
+      document.getElementById('quiz-category-select').addEventListener('change', e => startQuiz(e.target.value));
+      document.getElementById('quiz-restart-btn').addEventListener('click', () => startQuiz(appState.quiz.category));
+      document.getElementById('quiz-next-btn').addEventListener('click', handleNextQuiz);
+      document.getElementById('quiz-retake-btn').addEventListener('click', () => startQuiz(appState.quiz.category));
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeMatrixModal);
+      document.getElementById('matrix-modal').addEventListener('click', e => {
+        if (e.target.id === 'matrix-modal') closeMatrixModal();
+      });
+    });
+  </script>
+</body>
+</html>
